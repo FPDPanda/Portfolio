@@ -22,7 +22,7 @@ const Footer: FC<FooterProps> = ({ reference }) => {
       <FooterItemListWrapper>
         {Object.keys(contactmeItems).map(
           (key: "email" | "linkedin" | "github") => (
-            <FooterItemWrapper>
+            <FooterItemWrapper key={key}>
               <FooterLinkWrapper
                 href={contactmeItems[key].href}
                 target={contactmeItems[key].target}

@@ -32,22 +32,20 @@ const AboutMe: FC<AboutMeProps> = ({ reference }) => (
     <article id="aboutme_text">
       <h1>About me</h1>
       <p>
-        With 7+ years of professional experience, I specialize in full-stack
-        development with Angular and C# .NET, serverless AWS architectures, and
-        high-performance systems. I work on mission-critical financial
-        infrastructure at scale and am currently focused on applied AI and
-        agentic systems.
+        Senior software engineer with 7+ years of experience building
+        high-performance systems with C# .NET, Angular and AWS serverless, plus
+        production React, SQL Server and Azure work. I spent five and a half
+        years on financial systems processing millions of transactions daily.
       </p>
       <p>
         I'm drawn to the unglamorous parts of engineering: query plans, message
         pipelines, and the architecture decision that quietly removes a class of
-        bugs. Most of what I build lives in private repos — the projects below
-        are public, runnable versions of the patterns I use day to day.
+        bugs. Most of what I build lives in private repos; the projects above
+        are public.
       </p>
       <p>
-        Currently building NL→SQL orchestration layers, multi-agent systems, and
-        LLM integrations using the Claude API and MCP — in production and as
-        open-source portfolio projects.
+        Today I work as an independent contractor with US-based product teams on
+        AI-enabled features and cloud backends.
       </p>
       <h2>Key Skills & Technologies</h2>
       <ul id="trivia">
@@ -63,8 +61,8 @@ const AboutMe: FC<AboutMeProps> = ({ reference }) => (
           Message Pipelines (RabbitMQ, SQS/SNS), DDD
         </li>
         <li className="triviabits">
-          AI & Agentic: Claude API, MCP, RAG, NL→SQL orchestration, multi-agent
-          systems
+          AI & Agentic: Amazon Bedrock, RAG, NL→SQL orchestration, multi-agent
+          systems, MCP, Claude Code
         </li>
         <li className="triviabits">
           Tools: Agile/Scrum, Git, CI/CD, Azure DevOps, Datadog, Dynatrace
@@ -81,8 +79,8 @@ const AboutMe: FC<AboutMeProps> = ({ reference }) => (
         </li>
         <br />
         <li className="triviabits">
-          - AWS Certified AI Practitioner and currently studying Databases
-          full-time alongside my work.
+          - AWS Certified AI Practitioner, currently studying Database
+            Technology alongside my work.
         </li>
         <br />
       </ul>

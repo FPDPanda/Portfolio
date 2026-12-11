@@ -2,7 +2,8 @@ import styled from "styled-components";
 
 export const ProjectItemWrapper = styled.li`
   position: relative;
-  height: 27rem;
+  min-height: 18rem;
+  padding: 1.5rem 0;
   width: 23rem;
   transition: 0.2s;
   background-color: #fff;
@@ -20,34 +21,7 @@ export const ProjectItemWrapper = styled.li`
   }
 `;
 
-export const ProjectImageContainerWrapper = styled.div`
-  width: 100%;
-  position: absolute;
-  top: 0;
-  border-radius: 15px 15px 0 0;
-  background-size: cover;
-  overflow: hidden;
-`;
-
-export const ProjectImagePaddingWrapper = styled.div`
-  width: 100%;
-  padding: 0 0 56.5%;
-`;
-
-export const ProjectImageWrapper = styled.img`
-  position: absolute;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  object-position: center;
-  opacity: 1;
-  transition-delay: 500ms;
-`;
-
 export const ProjectTitleWrapper = styled.h2`
-  margin-top: 220px;
   font-size: 1.5rem;
 `;
 
