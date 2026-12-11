@@ -16,20 +16,11 @@ export const ProjectsTitleWrapper = styled.h1`
 
 export const ProjectsContentWrapper = styled.ul`
   height: fit-content;
-  display: grid;
-  grid-template-columns: 1fr 1fr 1fr;
-  grid-template-rows: auto;
-  align-items: center;
-  justify-items: center;
-  row-gap: 3vh;
-  column-gap: 3vw;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: stretch;
+  gap: 3vh 3vw;
   margin: 10vh 0;
-
-  @media screen and (max-width: 1300px) {
-    grid-template-columns: 1fr 1fr;
-  }
-
-  @media screen and (max-width: 900px) {
-    grid-template-columns: 1fr;
-  }
+  padding: 0;
 `;

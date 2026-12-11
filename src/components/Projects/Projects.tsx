@@ -21,7 +21,6 @@ const Projects: FC<ProjectsProps> = ({ reference }) => {
         {projects.map((project) => (
           <Project
             key={project.title}
-            imageUrl={project.imageUrl}
             title={project.title}
             description={project.description}
             href={project.href}
