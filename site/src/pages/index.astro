@@ -45,7 +45,9 @@ const skills = await getSkills();
       {impact.map(({ value, change, label }) => (
         <li>
           <b>
-            <span aria-hidden="true">{change < 0 ? "↓" : "↑"}</span>
+            {value.includes("%") && (
+              <span aria-hidden="true">{change < 0 ? "↓" : "↑"}</span>
+            )}
             {value}
           </b>
           {label}

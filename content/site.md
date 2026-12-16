@@ -15,9 +15,9 @@ impact:
   - value: 44%
     change: -44
     label: lower architecture cost, through reengineering and database migration
-  - value: 40%
+  - value: 40M+
     change: 40
-    label: higher message processing throughput under peak load
+    label: messages processed daily, with 40% higher throughput under peak load
 impactNote: Measured on financial systems at BTG Pactual, 2021 to 2026.
 diagram:
   alt: Sketch of a backend with an API, a queue and workers, and an LLM path whose output passes a guard before reaching the data.
