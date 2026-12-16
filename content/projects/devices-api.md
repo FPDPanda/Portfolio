@@ -8,12 +8,13 @@ order: 2
 featured: true
 screenshot: Swagger UI of the Devices API listing its create, read, update and delete endpoints.
 flow:
-  - title: API
+  - title: REST API
     note: Maps rule violations to HTTP 409.
   - title: Application
     note: Use cases for device records.
-  - title: Domain
+  - title: Business rules
     note: Enforces the device state rules.
+    gate: true
   - title: EF Core
     note: Persistence and migrations.
   - title: PostgreSQL
