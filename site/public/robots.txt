@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://jean-jacques-portfolio.web.app/sitemap-index.xml

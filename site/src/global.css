@@ -1,0 +1,580 @@
+:root {
+  color-scheme: dark light;
+  --bg: #0d1117;
+  --panel: #151b23;
+  --line: #2b3440;
+  --text: #e6edf3;
+  --muted: #a3adba;
+  --accent: #5eead4;
+  --warn: #fbbf24;
+  --mono: ui-monospace, "Cascadia Code", Consolas, Menlo, monospace;
+  --sans: system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+@media (prefers-color-scheme: light) {
+  :root {
+    --bg: #f6f8fa;
+    --panel: #fff;
+    --line: #d3dae2;
+    --text: #17202a;
+    --muted: #4a5563;
+    --accent: #0f6b63;
+    --warn: #8a4b00;
+  }
+}
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font: 1rem/1.6 var(--sans);
+}
+a {
+  color: var(--accent);
+}
+a:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+.wrap {
+  max-width: 62rem;
+  margin: 0 auto;
+  padding: 0 1.25rem;
+}
+.skip {
+  position: absolute;
+  left: -999px;
+}
+.skip:focus {
+  left: 1rem;
+  top: 1rem;
+  background: var(--panel);
+  padding: 0.5rem;
+}
+header {
+  border-bottom: 1px solid var(--line);
+}
+header .wrap {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1.5rem;
+  justify-content: space-between;
+  padding-block: 1rem;
+  font: 0.9rem var(--mono);
+}
+nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.25rem;
+}
+header a {
+  color: var(--text);
+  text-decoration: none;
+}
+header a:hover {
+  color: var(--accent);
+}
+.hero {
+  padding-block: 4.5rem 2.5rem;
+}
+.kicker,
+h2,
+.tag,
+.cover,
+.chips,
+.when {
+  font-family: var(--mono);
+}
+.kicker {
+  color: var(--accent);
+  margin: 0 0 0.75rem;
+  font-size: 0.9rem;
+}
+h1 {
+  font-size: clamp(1.9rem, 5.5vw, 3.1rem);
+  line-height: 1.15;
+  margin: 0 0 1rem;
+  max-width: 22ch;
+  letter-spacing: -0.02em;
+}
+.lead {
+  max-width: 60ch;
+  color: var(--muted);
+  font-size: 1.1rem;
+}
+.metrics {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr));
+  gap: 1px;
+  background: var(--line);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  overflow: hidden;
+  margin: 2.5rem 0 0.75rem;
+  padding: 0;
+  list-style: none;
+}
+.metrics li {
+  background: var(--panel);
+  padding: 1.1rem 1.25rem;
+}
+.metrics b {
+  display: block;
+  font: 700 2rem var(--mono);
+  color: var(--accent);
+}
+.note {
+  font-size: 0.85rem;
+  color: var(--muted);
+}
+section {
+  padding-block: 2.5rem;
+  border-top: 1px solid var(--line);
+}
+h2 {
+  font-size: 1rem;
+  color: var(--muted);
+  font-weight: 600;
+  margin: 0 0 1.5rem;
+}
+h2::before {
+  content: "## ";
+  color: var(--accent);
+}
+.card {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 1.5rem;
+  margin-bottom: 1rem;
+}
+.card h3 {
+  margin: 0 0 0.25rem;
+  font-size: 1.2rem;
+}
+.card p {
+  margin: 0.5rem 0;
+  color: var(--muted);
+}
+.tag {
+  display: inline-block;
+  font-size: 0.75rem;
+  border: 1px solid var(--warn);
+  color: var(--warn);
+  border-radius: 4px;
+  padding: 0 0.4rem;
+  margin-left: 0.5rem;
+  vertical-align: middle;
+}
+.rows {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+.rows > li {
+  display: grid;
+  grid-template-columns: 13rem 1fr;
+  gap: 0.25rem 1.5rem;
+  padding: 1rem 0;
+  border-bottom: 1px solid var(--line);
+}
+.rows > li:last-child {
+  border: 0;
+}
+.when {
+  font-size: 0.85rem;
+  color: var(--muted);
+}
+.rows h3 {
+  margin: 0;
+  font-size: 1rem;
+}
+.rows p {
+  margin: 0.25rem 0;
+  color: var(--muted);
+}
+footer {
+  border-top: 1px solid var(--line);
+  padding-block: 2.5rem 4rem;
+}
+@media (max-width: 40rem) {
+  .rows > li {
+    grid-template-columns: 1fr;
+  }
+  .hero {
+    padding-top: 2.5rem;
+  }
+}
+.prose {
+  max-width: 66ch;
+}
+.prose p,
+.prose li {
+  color: var(--muted);
+}
+.diagram {
+  list-style: none;
+  padding: 1.25rem;
+  margin: 0;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  font: 0.85rem var(--mono);
+}
+.diagram li {
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  padding: 0.75rem 1rem;
+  max-width: 30rem;
+  margin: 0 auto;
+}
+.diagram li + li {
+  margin-top: 2rem;
+  position: relative;
+}
+.diagram li + li::before {
+  content: "↓";
+  position: absolute;
+  top: -1.75rem;
+  left: 50%;
+  color: var(--accent);
+}
+.diagram span {
+  display: block;
+  font-family: var(--sans);
+  color: var(--muted);
+}
+.diagram .gate {
+  border-color: var(--accent);
+  border-width: 2px;
+}
+header a,
+footer a,
+.actions a {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin: 1.5rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+.actions a {
+  border: 1px solid var(--accent);
+  border-radius: 6px;
+  padding: 0.5rem 1rem;
+  text-decoration: none;
+}
+.prose h2 {
+  margin-top: 2rem;
+}
+.prose h2:first-child {
+  margin-top: 0;
+}
+.prose h2::before {
+  content: "## ";
+  color: var(--accent);
+}
+.intro {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 20rem;
+  gap: 2rem;
+  align-items: center;
+}
+.system {
+  width: 100%;
+  max-width: 20rem;
+  justify-self: center;
+}
+.system .wire {
+  fill: none;
+  stroke: var(--accent);
+  stroke-width: 1.5;
+  stroke-dasharray: 5 5;
+}
+.system rect {
+  fill: var(--panel);
+  stroke: var(--line);
+  stroke-width: 1.5;
+}
+.system .ai rect {
+  stroke: var(--accent);
+}
+.system text {
+  fill: var(--text);
+  font: 14px var(--mono);
+  text-anchor: middle;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .card {
+    transition: border-color 0.2s;
+  }
+}
+.bars {
+  display: grid;
+  grid-template-columns: 3.2rem 1fr;
+  gap: 0.3rem 0.5rem;
+  align-items: center;
+  margin-top: 0.9rem;
+  font: 0.75rem var(--mono);
+  color: var(--muted);
+}
+.bars i {
+  height: 0.55rem;
+  border-radius: 3px;
+  background: var(--muted);
+  opacity: 0.55;
+}
+.bars i.after {
+  background: var(--accent);
+  opacity: 1;
+}
+.glyph,
+.chips img {
+  width: 1.35em;
+  height: 1.35em;
+  flex: none;
+}
+.brand,
+.chips svg {
+  width: 1em;
+  height: 1em;
+  flex: none;
+  vertical-align: -0.125em;
+}
+.glyph {
+  fill: none;
+  stroke: var(--accent);
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  margin-right: 0.4rem;
+}
+h2 .glyph {
+  width: 1.25rem;
+  height: 1.25rem;
+  vertical-align: -0.25rem;
+}
+h2::before {
+  content: none;
+}
+.brand,
+.chips svg {
+  fill: currentColor;
+}
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  list-style: none;
+  padding: 0;
+  margin: 0.75rem 0 0;
+  font-size: 0.78rem;
+}
+.chips li {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  padding: 0.15rem 0.65rem;
+  color: var(--text);
+}
+.badges .tag,
+h3 .tag {
+  margin: 0 0.4rem 0 0;
+}
+h3 .tag {
+  margin-left: 0.6rem;
+}
+.tag.ok {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+.card {
+  padding: 0;
+  overflow: hidden;
+}
+.card:hover {
+  border-color: var(--accent);
+}
+.card-body {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(17rem, 1fr));
+  gap: 1.5rem;
+  align-items: center;
+  padding: 1.5rem;
+}
+.cover {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.6rem 2rem;
+  list-style: none;
+  margin: 0;
+  padding: 1.75rem 1rem;
+  border-bottom: 1px solid var(--line);
+  background: radial-gradient(var(--line) 1px, transparent 1px) 0 0 / 14px 14px;
+  font-size: 0.82rem;
+}
+.cover li {
+  position: relative;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  padding: 0.5rem 0.8rem;
+}
+.cover li + li::before {
+  content: "→";
+  position: absolute;
+  right: calc(100% + 0.5rem);
+  color: var(--accent);
+}
+.cover .gate {
+  border: 2px solid var(--accent);
+}
+.shot {
+  display: block;
+  width: 100%;
+  height: auto;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+}
+figure {
+  margin: 0;
+}
+figcaption {
+  margin-top: 0.5rem;
+  font-size: 0.85rem;
+  color: var(--muted);
+}
+.timeline {
+  list-style: none;
+  margin: 0 0 1.5rem;
+  padding: 0;
+}
+.timeline li {
+  --axis: 8px;
+  --dot-top: 0.35rem;
+  position: relative;
+  padding: 0 0 1.5rem 2.25rem;
+}
+/* Dot and line share one centre point, so zoom rounding cannot split them. */
+.timeline li::before,
+.timeline li::after {
+  content: "";
+  position: absolute;
+  left: var(--axis);
+  transform: translateX(-50%);
+}
+.timeline li::before {
+  box-sizing: border-box;
+  top: var(--dot-top);
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  border: 2px solid var(--accent);
+  background: var(--bg);
+  z-index: 1;
+}
+.timeline li::after {
+  top: calc(var(--dot-top) + 8px);
+  width: 2px;
+  height: 100%;
+  background: var(--line);
+}
+.timeline li:last-child::after {
+  display: none;
+}
+.timeline li.current::before {
+  background: var(--accent);
+}
+.timeline h3,
+.certs h3 {
+  margin: 0.1rem 0;
+  font-size: 1rem;
+}
+.timeline p,
+.certs p {
+  margin: 0;
+  color: var(--muted);
+}
+.certs {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+.certs li {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+}
+.certs a {
+  display: flex;
+  align-items: center;
+  gap: 1.25rem;
+  padding: 1rem 1.25rem;
+  text-decoration: none;
+  color: inherit;
+}
+.certs img {
+  flex: none;
+  border-radius: 8px;
+  background: #fff;
+}
+.certs a > span {
+  display: flex;
+  flex-direction: column;
+}
+.certs .issuer {
+  color: var(--muted);
+}
+.certs .verify {
+  color: var(--accent);
+  text-decoration: underline;
+}
+.depth {
+  display: inline-flex;
+  gap: 3px;
+  margin-right: 0.5rem;
+}
+.depth i {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  border: 1px solid var(--accent);
+}
+.depth i.on {
+  background: var(--accent);
+}
+@media (max-width: 52rem) {
+  .intro {
+    grid-template-columns: 1fr;
+  }
+}
+@media (max-width: 40rem) {
+  .cover {
+    flex-direction: column;
+    gap: 1.5rem;
+  }
+  .cover li + li::before {
+    content: "↓";
+    right: auto;
+    left: 50%;
+    bottom: 100%;
+  }
+}
+
+@media (prefers-color-scheme: dark) {
+  .chips img {
+    background: #fff;
+    border-radius: 3px;
+    padding: 1px;
+  }
+}

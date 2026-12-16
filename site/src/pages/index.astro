@@ -1,0 +1,161 @@
+---
+import { render } from "astro:content";
+import Chips from "../components/Chips.astro";
+import Cover from "../components/Cover.astro";
+import Glyph from "../components/Glyph.astro";
+import Screenshot from "../components/Screenshot.astro";
+import SystemDiagram from "../components/SystemDiagram.astro";
+import Base from "../layouts/Base.astro";
+import { getExperience, getProjects, getSite, getSkills } from "../lib/content";
+import { formatPeriod } from "../lib/format";
+import { impactBars } from "../lib/impact";
+
+const site = await getSite();
+const { name, headline, description, kicker, hero, impact, impactNote } =
+  site.data;
+const { diagram } = site.data;
+const depthLevel = { core: 3, working: 2, familiar: 1 };
+const { Content: Lead } = await render(site);
+const projects = await getProjects();
+const { roles, certifications } = await getExperience();
+const skills = await getSkills();
+---
+
+<Base title={`${name} | ${headline}`} description={description}>
+  <div class="hero">
+    <div class="intro">
+      <div>
+        <p class="kicker">{kicker}</p>
+        <h1>{hero}</h1>
+        <div class="lead">
+          <Lead />
+        </div>
+        <ul class="actions">
+          <li>
+            <a href="/jean-jacques-resume.pdf" download>
+              <Glyph name="download" />
+              Download resume (PDF)
+            </a>
+          </li>
+        </ul>
+      </div>
+      <SystemDiagram {...diagram} />
+    </div>
+    <ul class="metrics" aria-label="Impact">
+      {impact.map(({ value, change, label }) => (
+        <li>
+          <b>
+            {value.includes("%") && (
+              <span aria-hidden="true">{change < 0 ? "↓" : "↑"}</span>
+            )}
+            {value}
+          </b>
+          {label}
+          <div class="bars" aria-hidden="true">
+            <span>before</span>
+            <i style={`width: ${impactBars(change).before}%`} />
+            <span>after</span>
+            <i class="after" style={`width: ${impactBars(change).after}%`} />
+          </div>
+        </li>
+      ))}
+    </ul>
+    <p class="note">{impactNote}</p>
+  </div>
+
+  <section id="projects" aria-labelledby="projects-title">
+    <h2 id="projects-title">
+      <Glyph name="projects" />
+      projects
+    </h2>
+    {projects.map(({ id, data }) => (
+      <article class="card">
+        <Cover title={data.title} steps={data.flow} />
+        <div class="card-body">
+          <div>
+            <h3>
+              <a href={`/projects/${id}/`}>{data.title}</a>
+            </h3>
+            <p class="badges">
+              {data.badge && <span class="tag">{data.badge}</span>}
+              <span class="tag ok">Public repo</span>
+            </p>
+            <p>{data.summary}</p>
+            <Chips items={data.stack} label={`${data.title} stack`} />
+          </div>
+          {data.screenshot && (
+            <Screenshot slug={id} alt={data.screenshot} widths={[400, 720]} />
+          )}
+        </div>
+      </article>
+    ))}
+  </section>
+
+  <section id="experience" aria-labelledby="experience-title">
+    <h2 id="experience-title">
+      <Glyph name="experience" />
+      experience
+    </h2>
+    <ol class="timeline">
+      {roles.map((role) => (
+        <li class:list={{ current: role.end === "present" }}>
+          <span class="when">
+            {formatPeriod(role.start)} – {formatPeriod(role.end)}
+          </span>
+          <h3>
+            {role.title}, {role.org}
+            {role.end === "present" && <span class="tag ok">Current</span>}
+          </h3>
+          <p>{role.summary}</p>
+        </li>
+      ))}
+    </ol>
+    <ul class="certs" aria-label="Certifications">
+      {certifications.map((certification) => (
+        <li>
+          <a href={certification.url} target="_blank" rel="noreferrer">
+            <img
+              src={certification.badge}
+              alt=""
+              width="96"
+              height="96"
+              loading="lazy"
+            />
+            <span>
+              <strong>{certification.title}</strong>
+              <span class="issuer">
+                {certification.issuer}, {formatPeriod(certification.date)}
+              </span>
+              <span class="verify">Verify on Credly ↗</span>
+            </span>
+          </a>
+        </li>
+      ))}
+    </ul>
+  </section>
+
+  <section id="skills" aria-labelledby="skills-title">
+    <h2 id="skills-title">
+      <Glyph name="skills" />
+      skills
+    </h2>
+    <ul class="rows">
+      {skills.map((group) => (
+        <li>
+          <span class="when">
+            <span class="depth" aria-hidden="true">
+              {[1, 2, 3].map((dot) => (
+                <i class:list={{ on: dot <= depthLevel[group.depth] }} />
+              ))}
+            </span>
+            {group.depth}
+          </span>
+          <div>
+            <h3>{group.label}</h3>
+            <Chips items={group.items} label={group.label} />
+          </div>
+        </li>
+      ))}
+    </ul>
+  </section>
+</Base>

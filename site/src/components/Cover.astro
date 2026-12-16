@@ -1,0 +1,14 @@
+---
+interface Props {
+  title: string;
+  steps: { title: string; gate: boolean }[];
+}
+
+const { title, steps } = Astro.props;
+---
+
+<ol class="cover" aria-label={`${title} flow`}>
+  {steps.map((step) => (
+    <li class:list={{ gate: step.gate }}>{step.title}</li>
+  ))}
+</ol>

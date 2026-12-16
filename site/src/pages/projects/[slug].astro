@@ -1,0 +1,83 @@
+---
+import { render } from "astro:content";
+import Chips from "../../components/Chips.astro";
+import Glyph from "../../components/Glyph.astro";
+import Screenshot from "../../components/Screenshot.astro";
+import Base from "../../layouts/Base.astro";
+import { getProjects, getSite } from "../../lib/content";
+import { iconPath } from "../../lib/icons";
+
+export async function getStaticPaths() {
+  const projects = await getProjects();
+  return projects.map((project) => ({
+    params: { slug: project.id },
+    props: { project },
+  }));
+}
+
+type Props = Awaited<ReturnType<typeof getStaticPaths>>[number]["props"];
+
+const { project } = Astro.props;
+const { title, summary, stack, repo, flow, badge, screenshot } = project.data;
+const { Content } = await render(project);
+const site = await getSite();
+---
+
+<Base
+  title={`${title} | ${site.data.name}`}
+  description={summary}
+  type="article"
+>
+  <div class="hero">
+    <p class="kicker">Case study</p>
+    <h1>{title}</h1>
+    <p class="lead">{summary}</p>
+    <p class="badges">
+      {badge && <span class="tag">{badge}</span>}
+      <span class="tag ok">Public repo</span>
+    </p>
+    <Chips items={stack} label="Stack" />
+    <ul class="actions">
+      <li>
+        <a href={repo} target="_blank" rel="noreferrer">
+          <svg class="brand" viewBox="0 0 24 24" aria-hidden="true">
+            <path d={iconPath("GitHub")} />
+          </svg>
+          Source code
+        </a>
+      </li>
+    </ul>
+  </div>
+
+  <section aria-labelledby="flow-title">
+    <h2 id="flow-title">
+      <Glyph name="flow" />
+      flow
+    </h2>
+    <ol class="diagram">
+      {flow.map((step) => (
+        <li class:list={{ gate: step.gate }}>
+          {step.title}
+          <span>{step.note}</span>
+        </li>
+      ))}
+    </ol>
+  </section>
+
+  {screenshot && (
+    <section aria-labelledby="screen-title">
+      <h2 id="screen-title">
+        <Glyph name="screen" />
+        running locally
+      </h2>
+      <figure>
+        <Screenshot slug={project.id} alt={screenshot} />
+        <figcaption>Swagger UI captured from a local run.</figcaption>
+      </figure>
+    </section>
+  )}
+
+  <section class="prose">
+    <Content />
+  </section>
+</Base>
