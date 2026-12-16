@@ -54,7 +54,13 @@ const experience = defineCollection({
       }),
     ),
     certifications: z.array(
-      z.object({ title: z.string(), issuer: z.string(), date: period }),
+      z.object({
+        title: z.string(),
+        issuer: z.string(),
+        date: period,
+        url: z.url(),
+        badge: z.string(),
+      }),
     ),
   }),
 });

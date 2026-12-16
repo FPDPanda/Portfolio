@@ -252,8 +252,9 @@ footer {
 header a,
 footer a,
 .actions a {
-  padding-block: 0.25rem;
-  display: inline-block;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
 }
 .actions {
   display: flex;
@@ -338,6 +339,11 @@ footer a,
   opacity: 1;
 }
 .glyph,
+.chips img {
+  width: 1.35em;
+  height: 1.35em;
+  flex: none;
+}
 .brand,
 .chips svg {
   width: 1em;
@@ -455,23 +461,40 @@ figcaption {
 .timeline {
   list-style: none;
   margin: 0 0 1.5rem;
-  padding: 0 0 0 1.75rem;
-  border-left: 2px solid var(--line);
+  padding: 0;
 }
 .timeline li {
+  --axis: 8px;
+  --dot-top: 0.35rem;
   position: relative;
-  padding-bottom: 1.5rem;
+  padding: 0 0 1.5rem 2.25rem;
 }
-.timeline li::before {
+/* Dot and line share one centre point, so zoom rounding cannot split them. */
+.timeline li::before,
+.timeline li::after {
   content: "";
   position: absolute;
-  left: calc(-1.75rem - 8px);
-  top: 0.35rem;
-  width: 14px;
-  height: 14px;
+  left: var(--axis);
+  transform: translateX(-50%);
+}
+.timeline li::before {
+  box-sizing: border-box;
+  top: var(--dot-top);
+  width: 16px;
+  height: 16px;
   border-radius: 50%;
   border: 2px solid var(--accent);
   background: var(--bg);
+  z-index: 1;
+}
+.timeline li::after {
+  top: calc(var(--dot-top) + 8px);
+  width: 2px;
+  height: 100%;
+  background: var(--line);
+}
+.timeline li:last-child::after {
+  display: none;
 }
 .timeline li.current::before {
   background: var(--accent);
@@ -495,7 +518,30 @@ figcaption {
   background: var(--panel);
   border: 1px solid var(--line);
   border-radius: 8px;
+}
+.certs a {
+  display: flex;
+  align-items: center;
+  gap: 1.25rem;
   padding: 1rem 1.25rem;
+  text-decoration: none;
+  color: inherit;
+}
+.certs img {
+  flex: none;
+  border-radius: 8px;
+  background: #fff;
+}
+.certs a > span {
+  display: flex;
+  flex-direction: column;
+}
+.certs .issuer {
+  color: var(--muted);
+}
+.certs .verify {
+  color: var(--accent);
+  text-decoration: underline;
 }
 .depth {
   display: inline-flex;
@@ -526,5 +572,13 @@ figcaption {
     right: auto;
     left: 50%;
     bottom: 100%;
+  }
+}
+
+@media (prefers-color-scheme: dark) {
+  .chips img {
+    background: #fff;
+    border-radius: 3px;
+    padding: 1px;
   }
 }

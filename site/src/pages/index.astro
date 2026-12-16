@@ -111,11 +111,22 @@ const skills = await getSkills();
     <ul class="certs" aria-label="Certifications">
       {certifications.map((certification) => (
         <li>
-          <span class="tag ok">Certified</span>
-          <h3>{certification.title}</h3>
-          <p>
-            {certification.issuer}, {formatPeriod(certification.date)}
-          </p>
+          <a href={certification.url} target="_blank" rel="noreferrer">
+            <img
+              src={certification.badge}
+              alt=""
+              width="96"
+              height="96"
+              loading="lazy"
+            />
+            <span>
+              <strong>{certification.title}</strong>
+              <span class="issuer">
+                {certification.issuer}, {formatPeriod(certification.date)}
+              </span>
+              <span class="verify">Verify on Credly ↗</span>
+            </span>
+          </a>
         </li>
       ))}
     </ul>

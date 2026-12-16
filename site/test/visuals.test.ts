@@ -1,5 +1,5 @@
 import { expect, test } from "vitest";
-import { iconPath } from "../src/lib/icons";
+import { iconPath, logoUrl } from "../src/lib/icons";
 import { impactBars } from "../src/lib/impact";
 
 test("scales impact bars against a before of 100", () => {
@@ -9,6 +9,8 @@ test("scales impact bars against a before of 100", () => {
 });
 
 test("finds icons for known names only", () => {
-  expect(iconPath(".NET 10")).toBeDefined();
-  expect(iconPath("AWS Lambda")).toBeUndefined();
+  expect(logoUrl(".NET 10")).toBeDefined();
+  expect(logoUrl("AWS Lambda")).toBeDefined();
+  expect(iconPath("Claude Code")).toBeDefined();
+  expect(logoUrl("CQRS")).toBeUndefined();
 });

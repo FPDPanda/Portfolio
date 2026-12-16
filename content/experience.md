@@ -43,4 +43,6 @@ certifications:
   - title: AWS Certified AI Practitioner
     issuer: Amazon Web Services
     date: "2025-10"
+    url: https://www.credly.com/badges/1f19a5e0-ae1f-46de-8d4c-a71b7ae2e0ee/public_url
+    badge: /badges/aws-ai-practitioner.png
 ---
