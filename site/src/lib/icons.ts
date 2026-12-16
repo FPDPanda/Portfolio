@@ -2,6 +2,7 @@ import {
   siClaude,
   siDynatrace,
   siGithub,
+  siGithubcopilot,
   siModelcontextprotocol,
 } from "simple-icons";
 import csharp from "devicon/icons/csharp/csharp-original.svg?url";
@@ -26,6 +27,8 @@ import firebase from "devicon/icons/firebase/firebase-original.svg?url";
 import fastapi from "devicon/icons/fastapi/fastapi-original.svg?url";
 import sqlite from "devicon/icons/sqlite/sqlite-original.svg?url";
 import datadog from "devicon/icons/datadog/datadog-original.svg?url";
+import javascript from "devicon/icons/javascript/javascript-original.svg?url";
+import git from "devicon/icons/git/git-original.svg?url";
 
 // Full-colour Devicon logos; monochrome paths cover what Devicon lacks.
 const logos: [RegExp, string][] = [
@@ -51,12 +54,15 @@ const logos: [RegExp, string][] = [
   [/^FastAPI$/, fastapi],
   [/^SQLite$/, sqlite],
   [/^Datadog$/, datadog],
+  [/^JavaScript$/, javascript],
+  [/^Git$/, git],
 ];
 
 const paths = [
   [/^Claude\b/, siClaude],
   [/^Dynatrace$/, siDynatrace],
   [/^GitHub$/, siGithub],
+  [/^GitHub Copilot$/, siGithubcopilot],
   [/^MCP$/, siModelcontextprotocol],
 ] as const;
 
