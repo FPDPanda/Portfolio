@@ -13,9 +13,9 @@ flow:
     note: Describes the tables to the model.
   - title: LLM
     note: Returns a candidate SQL query.
+    gate: true
   - title: SQL guard
     note: Rejects anything that is not a safe read.
-    gate: true
   - title: SQLite
     note: Runs the query and returns the rows.
 # TODO: fill in after the safety checks are reviewed and the eval set exists.

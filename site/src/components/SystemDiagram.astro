@@ -17,7 +17,7 @@ const nodes = [
   { label: queue, x: 8, y: 160 },
   { label: workers, x: 8, y: 236 },
   { label: llm, x: 212, y: 160, ai: true },
-  { label: guard, x: 212, y: 236, gate: true },
+  { label: guard, x: 212, y: 236 },
   { label: data, x: 110, y: 312 },
 ];
 ---
@@ -28,7 +28,7 @@ const nodes = [
     d="M160 48V84M110 104H58V160M58 200V236M58 276V332H110M210 104H262V160M262 200V236M262 276V332H210"
   ></path>
   {nodes.map((node) => (
-    <g class:list={{ ai: node.ai, gate: node.gate }}>
+    <g class:list={{ ai: node.ai }}>
       <rect x={node.x} y={node.y} width="100" height="40" rx="7" />
       <text x={node.x + 50} y={node.y + 25}>
         {node.label}

@@ -302,12 +302,8 @@ footer a,
   stroke: var(--line);
   stroke-width: 1.5;
 }
-.system .ai rect,
-.system .gate rect {
+.system .ai rect {
   stroke: var(--accent);
-}
-.system .gate rect {
-  stroke-width: 3;
 }
 .system text {
   fill: var(--text);

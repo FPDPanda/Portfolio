@@ -14,7 +14,6 @@ flow:
     note: Use cases for device records.
   - title: Domain
     note: Enforces the device state rules.
-    gate: true
   - title: EF Core
     note: Persistence and migrations.
   - title: PostgreSQL
