@@ -1,0 +1,23 @@
+---
+import { iconPath } from "../lib/icons";
+
+interface Props {
+  items: string[];
+  label: string;
+}
+
+const { items, label } = Astro.props;
+---
+
+<ul class="chips" aria-label={label}>
+  {items.map((item) => (
+    <li>
+      {iconPath(item) && (
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d={iconPath(item)} />
+        </svg>
+      )}
+      {item}
+    </li>
+  ))}
+</ul>

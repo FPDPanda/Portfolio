@@ -1,0 +1,19 @@
+---
+const paths = {
+  projects: "M3 7h7l2 2h9v10H3z",
+  experience: "M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zm0 4v5l3 2",
+  skills: "M8 7l-5 5 5 5m8-10l5 5-5 5",
+  contact: "M3 6h18v12H3zm0 1l9 7 9-7",
+  download: "M12 4v11m-5-4l5 5 5-5M5 20h14",
+  flow: "M3 4h7v6H3zm11 10h7v6h-7zM6.500 10v7H14",
+  screen: "M3 4h18v13H3zm6 17h6m-3-4v4",
+};
+
+interface Props {
+  name: keyof typeof paths;
+}
+---
+
+<svg class="glyph" viewBox="0 0 24 24" aria-hidden="true">
+  <path d={paths[Astro.props.name]}></path>
+</svg>

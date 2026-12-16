@@ -1,0 +1,78 @@
+---
+import Glyph from "../components/Glyph.astro";
+import { getSite } from "../lib/content";
+import { iconPath } from "../lib/icons";
+import "../global.css";
+
+interface Props {
+  title: string;
+  description: string;
+  type?: "website" | "article";
+}
+
+const { title, description, type = "website" } = Astro.props;
+const canonical = new URL(Astro.url.pathname, Astro.site);
+const image = new URL("/og.png", Astro.site);
+const { name, email, github, linkedin } = (await getSite()).data;
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    <link rel="sitemap" href="/sitemap-index.xml" />
+    <link rel="icon" href="/favicon.ico" />
+    <meta property="og:type" content={type} />
+    <meta property="og:site_name" content={name} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={image} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+  </head>
+  <body>
+    <a class="skip" href="#main">
+      Skip to content
+    </a>
+    <header>
+      <div class="wrap">
+        <a href="/">{name.toLowerCase().replaceAll(" ", ".")}</a>
+        <nav aria-label="Main">
+          <a href="/#projects">projects</a>
+          <a href="/#experience">experience</a>
+          <a href="/#skills">skills</a>
+          <a href="#contact">contact</a>
+        </nav>
+      </div>
+    </header>
+    <main id="main" class="wrap">
+      <slot />
+    </main>
+    <footer id="contact">
+      <div class="wrap">
+        <h2>
+          <Glyph name="contact" />
+          contact
+        </h2>
+        <p>
+          <a href={`mailto:${email}`}>{email}</a>
+        </p>
+        <p>
+          <a href={github}>
+            <svg class="brand" viewBox="0 0 24 24" aria-hidden="true">
+              <path d={iconPath("GitHub")} />
+            </svg>
+            GitHub
+          </a>{" "}
+          · <a href={linkedin}>LinkedIn</a>
+        </p>
+      </div>
+    </footer>
+  </body>
+</html>

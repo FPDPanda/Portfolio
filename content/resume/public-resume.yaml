@@ -1,0 +1,136 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/rendercv/rendercv/refs/tags/v2.8/schema.json
+# Public resume, downloadable from the portfolio.
+cv:
+  name: Jean Jacques
+  headline: Senior Software Engineer | Backend and Applied AI
+  location: São Paulo, Brazil
+  email: jeanjacques7.jj@gmail.com
+  social_networks:
+    - network: LinkedIn
+      username: jean-jacques000
+    - network: GitHub
+      username: FPDPanda
+
+  sections:
+    summary:
+      - >
+        Senior software engineer with 7+ years of experience building high-performance systems
+        with C# .NET, AWS serverless and Angular, with production React, SQL Server and Azure work.
+        Spent five and a half years at BTG Pactual, led two teams and worked on systems processing
+        millions of financial transactions daily. Now an independent contractor with US-based
+        product teams on AI-enabled features and cloud backends.
+
+    experience:
+      - company: Independent Contractor
+        position: Senior Software Engineer
+        location: Remote (US-based teams)
+        start_date: "2026-09"
+        end_date: present
+        highlights:
+          - "Lead design and hands-on development of new AI-enabled product features on a Microsoft/Azure stack, from architecture documents through test-driven implementation"
+          - "Build backend services in C# .NET and Python on event-driven AWS Lambda, with SQL and NoSQL storage, Docker and CI/CD"
+          - "Full-stack work with React, Redux and TypeScript on C# ASP.NET, SQL Server with Entity Framework Core and Azure Service Bus"
+      - company: BTG Pactual
+        position: Senior Software Engineer
+        location: São Paulo, Brazil (Hybrid)
+        start_date: "2025-01"
+        end_date: "2026-09"
+        highlights:
+          - "Owned architecture and software design for critical financial systems processing millions of transactions daily"
+          - "Tech lead for two teams (5 and 4 engineers): technical direction, code reviews, 1:1s and yearly performance reviews"
+          - "Built an advanced payment monitoring system that closed a critical vulnerability"
+          - "Cut total architecture costs by 44% through infrastructure reengineering, database migration and cloud resource optimization"
+          - "Implemented MFA and dynamic role-based access mapping JWT roles to database-stored configuration"
+          - "Co-led a production NL-to-SQL orchestration layer that dispatches to specialized downstream agents"
+      - company: BTG Pactual
+        position: Software Engineer
+        location: São Paulo, Brazil (Hybrid)
+        start_date: "2021-03"
+        end_date: "2025-01"
+        highlights:
+          - "Improved message processing throughput by 40% with frontend and backend performance work"
+          - "Reduced database processing load by 90%+ through query optimization, caching and a DocumentDB to PostgreSQL workload move"
+          - "Built microservices, workers, REST APIs and SOAP services in C# .NET; web and mobile features with Angular and Flutter"
+      - company: Freelance
+        position: Full-Stack Engineer
+        location: Remote
+        start_date: "2019-02"
+        end_date: "2021-03"
+        highlights:
+          - "Delivered web applications and integrations with React and TypeScript"
+          - "Built a scheduling system on Google Sheets for a medical student mentorship company"
+
+    education:
+      - institution: Estácio
+        area: Database Technology
+        degree: Tecnólogo
+        location: Brazil (Online)
+        start_date: "2025-01"
+        end_date: present
+      - institution: Palm Beach State College
+        area: Computer Science
+        degree: Associate of Arts
+        location: Florida, USA
+        start_date: "2016-08"
+        end_date: "2018-05"
+
+    certifications_and_training:
+      - label: AWS Certified AI Practitioner
+        details: "Amazon Web Services, Oct 2025 (valid until Oct 2028)"
+      - label: Advanced Developing on AWS (training course)
+        details: "Amazon Web Services, Jun 2023"
+      - label: Developing on AWS (training course)
+        details: "Amazon Web Services, Sep 2022"
+
+    technical_skills:
+      - label: Languages
+        details: "C#, TypeScript, JavaScript, Python, HTML5, CSS3/SCSS"
+      - label: Backend
+        details: ".NET, ASP.NET, Entity Framework Core, REST, SOAP, Microservices, Serverless, Event-driven architecture, CQRS, DDD, BFF"
+      - label: Cloud
+        details: "AWS (Lambda, SQS, SNS, EC2, RDS, DynamoDB, DocumentDB, API Gateway, CloudFormation, S3, CloudWatch, Secrets Manager, Cognito, Step Functions, Bedrock), Azure, Docker, Kubernetes, CI/CD"
+      - label: Data
+        details: "PostgreSQL, SQL Server, Redis, DynamoDB, DocumentDB, RabbitMQ, query optimization"
+      - label: Frontend
+        details: "Angular, React, Redux, Vue.js, Flutter"
+      - label: AI
+        details: "NL-to-SQL, agent orchestration, RAG, Amazon Bedrock, MCP, Claude Code, GitHub Copilot"
+
+    languages:
+      - label: English
+        details: Native / Bilingual
+      - label: Portuguese
+        details: Native
+
+design:
+  theme: classic
+  typography:
+    line_spacing: 0.8em
+    font_size:
+      body: 9.5pt
+      headline: 9.5pt
+      connections: 9.5pt
+  page:
+    top_margin: 1.2cm
+    bottom_margin: 1.2cm
+    left_margin: 1.5cm
+    right_margin: 1.5cm
+    show_footer: false
+    show_top_note: false
+  section_titles:
+    space_above: 0.5cm
+  entries:
+    date_and_location_width: 3cm
+    highlights:
+      space_above: 0.2cm
+  sections:
+    show_time_spans_in: []
+    space_between_regular_entries: 0.2cm
+  templates:
+    experience_entry:
+      main_column: "**COMPANY**, POSITION — LOCATION\nSUMMARY\nHIGHLIGHTS\n"
+      date_and_location_column: "DATE"
+    education_entry:
+      main_column: "**INSTITUTION**, DEGREE in AREA — LOCATION\nSUMMARY\nHIGHLIGHTS"
+      degree_column: null
+      date_and_location_column: "DATE"
